@@ -1,11 +1,6 @@
----
-name: harness-maintenance
-description: implement/ のハーネスを直す・試す・配るとき、各プロジェクトからの提案を取り込むときに使う。
----
-
 # ハーネスのメンテナンス
 
-`implement/<開発コード>/` のハーネスを直す、試す、配るときの進め方。設計書類の書き方は `design-docs` の Skill にある。
+`implement/<開発コード>/` のハーネスを直す、試す、配るときの進め方。設計書類の書き方は [設計書類の書き方](design-docs.md) にある。
 
 ## 変更の流れ
 
