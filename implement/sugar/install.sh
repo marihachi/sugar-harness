@@ -1,6 +1,5 @@
 #!/bin/sh
 # sugar の導入スクリプト。
-# 詳細設計: design/sugar/detail-design/installer.md
 #
 # 使い方:
 #   sh install.sh install   <作業フォルダ>   導入する（もう一度動かすと更新）

@@ -1,6 +1,6 @@
 # プロジェクトの共有ルールのひな形
 
-sugar を使うプロジェクトで、ソースのリポジトリに書くもののひな形。詳細設計: `design/sugar/detail-design/project-rules.md`
+sugar を使うプロジェクトで、ソースのリポジトリに書くもののひな形。
 
 プロジェクトで sugar を使い始めるときに、AGENTS.md・CLAUDE.md・.gitignore を書いてコミットする（一度だけ）。
 
