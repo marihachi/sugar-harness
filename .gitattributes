@@ -1,0 +1,2 @@
+# sh は改行が CRLF だと動かないので、どの環境でも LF にする。
+*.sh text eol=lf
