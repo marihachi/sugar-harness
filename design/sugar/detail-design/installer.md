@@ -43,6 +43,7 @@ sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業
 5. 次がなければ、知らせる。ソースのリポジトリのファイルなので、導入スクリプトは書き換えない。書く内容は共有ルールのひな形（`implement/sugar/project-rules.md`）にある。
    - `AGENTS.md` のハーネスの案内（`.sugar/direction.md` を含む行）
    - sugar のファイルの除外。`git check-ignore` で、sugar が使う場所が git の管理外になっているかを確かめる
+6. 作業中の会話のエージェントに `AGENTS.md` を読み直させるよう知らせる（基本設計書「開発者がすること」）。開発者が読んでも、導入を動かしたエージェントが読んでも分かる文にする。
 
 ### uninstall
 

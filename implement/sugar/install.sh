@@ -108,6 +108,7 @@ case "$cmd" in
     place
     echo "sugar を置きました: $top"
     check_project_rules
+    echo "作業中の会話があれば、エージェントは $top/AGENTS.md を読み直してください（開発者は、エージェントに読み直させるか、新しい会話を始めてください）。"
     ;;
   uninstall)
     remove_placed
