@@ -34,7 +34,7 @@ top=$(git -C "$target" rev-parse --show-toplevel 2>/dev/null) ||
   die "git の作業フォルダではありません: $target"
 
 # sugar が置く場所に、git で管理されているファイルがあれば止める。
-tracked=$(git -C "$top" ls-files -- .sugar .sugar.local '.claude/skills/sugar-*' '.agents/skills/sugar-*')
+tracked=$(git -C "$top" ls-files -- .sugar .sugar.local '.claude/skills/sugar-*')
 if [ -n "$tracked" ]; then
   echo "$tracked" >&2
   die "sugar が使う場所に、git で管理されているファイルがあります。何もせずに止めます。"
@@ -43,11 +43,11 @@ fi
 # 前に置いたものを消す。.sugar.local/ は開発者のものなので消さない。
 remove_placed() {
   rm -rf "$top/.sugar"
-  for d in "$top"/.claude/skills/sugar-* "$top"/.agents/skills/sugar-*; do
+  for d in "$top"/.claude/skills/sugar-*; do
     [ -e "$d" ] && rm -rf "$d"
   done
   # 導入スクリプトが作って空になったフォルダは片づける。中身があれば残る。
-  for d in "$top/.claude/skills" "$top/.claude" "$top/.agents/skills" "$top/.agents"; do
+  for d in "$top/.claude/skills" "$top/.claude"; do
     [ -d "$d" ] && rmdir "$d" 2>/dev/null || true
   done
 }
@@ -59,10 +59,8 @@ place() {
   if [ -d "$script_dir/skills" ]; then
     for s in "$script_dir"/skills/sugar-*; do
       [ -d "$s" ] || continue
-      for dest in .claude/skills .agents/skills; do
-        mkdir -p "$top/$dest"
-        cp -R "$s" "$top/$dest/"
-      done
+      mkdir -p "$top/.claude/skills"
+      cp -R "$s" "$top/.claude/skills/"
     done
   fi
 
@@ -90,7 +88,7 @@ check_project_rules() {
   if ! { [ -f "$top/AGENTS.md" ] && grep -q '\.sugar/direction\.md' "$top/AGENTS.md"; }; then
     missing="AGENTS.md のハーネスの案内"
   fi
-  for p in .sugar/x .sugar.local/x .claude/skills/sugar-x/SKILL.md .agents/skills/sugar-x/SKILL.md; do
+  for p in .sugar/x .sugar.local/x .claude/skills/sugar-x/SKILL.md; do
     if ! git -C "$top" check-ignore -q --no-index "$p"; then
       missing="${missing:+$missing、}.gitignore の sugar の除外"
       break

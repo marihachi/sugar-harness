@@ -1,7 +1,7 @@
 # 詳細設計書: 導入スクリプト（sugar）
 
 - 部品: 導入スクリプト（基本設計書「部品と関係」）
-- 満たす要件: R8、R11
+- 満たす要件: R11
 - 実装: `implement/sugar/install.sh`
 
 ## 役割
@@ -26,7 +26,7 @@ sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業
 | -------- | ---- | ---- |
 | `.sugar/direction.md` | 方向性 | `implement/sugar/direction.md` |
 | `.sugar/source` | 置いたハーネスの状態（ハーネスのリポジトリのコミット、まだコミットしていない変更があったか、置いた日時） | 導入スクリプトが書く |
-| `.claude/skills/sugar-<名前>/`、`.agents/skills/sugar-<名前>/` | 共通のワークフローの Skill（`sugar-plan`、`sugar-do`、`sugar-improve`）。同じものを両方に置く | `implement/sugar/skills/sugar-<名前>/` |
+| `.claude/skills/sugar-<名前>/` | 共通のワークフローの Skill（`sugar-plan`、`sugar-do`、`sugar-improve`） | `implement/sugar/skills/sugar-<名前>/` |
 
 - コピーで置く。リンクは Windows で権限が要り、エージェントがリンク先の Skill を見つけるかも分からないため。ハーネスを更新したら、導入スクリプトを動かし直す。
 - `.sugar/source` は、開発者どうしで同じハーネスが入っているかを確かめるために置く（R11）。ハーネスのリポジトリを更新しても動かし直していなければ、ここで分かる。
@@ -38,7 +38,7 @@ sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業
 
 1. 指定したフォルダが git の作業フォルダかを確かめ、ルートを求める。違えば止める。
 2. sugar が置く場所（上の表と `.sugar.local/`）に、git で管理されているファイルがないかを確かめる。あれば止める。ソースのリポジトリのファイルを消さないため（基本設計書 判断 6）。
-3. 前に置いた `.sugar/`、`.claude/skills/sugar-*/`、`.agents/skills/sugar-*/` を消し、置き直す。ハーネスから消えた Skill が残らないようにするため。
+3. 前に置いた `.sugar/`、`.claude/skills/sugar-*/` を消し、置き直す。ハーネスから消えた Skill が残らないようにするため。
 4. `.sugar/source` を書く。
 5. 次がなければ、知らせる。ソースのリポジトリのファイルなので、導入スクリプトは書き換えない。書く内容は共有ルールのひな形（`implement/sugar/project-rules.md`）にある。
    - `AGENTS.md` のハーネスの案内（`.sugar/direction.md` を含む行）
@@ -48,7 +48,7 @@ sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業
 ### uninstall
 
 1. install の 1、2 と同じことを確かめる。
-2. `.sugar/`、`.claude/skills/sugar-*/`、`.agents/skills/sugar-*/` を消す。導入スクリプトが作って空になった `.claude/skills/` などのフォルダも片づける。
+2. `.sugar/`、`.claude/skills/sugar-*/` を消す。導入スクリプトが作って空になった `.claude/skills/`、`.claude/` も片づける。
 
 `.sugar.local/` は残す。ソースのリポジトリの案内や `.gitignore` の行は、プロジェクトのものなので触れない。
 
