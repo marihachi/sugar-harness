@@ -1,0 +1,5 @@
+# sugar（ハーネス）のファイル
+/.sugar/
+/.sugar.local/
+/.claude/skills/sugar-*/
+/.agents/skills/sugar-*/
