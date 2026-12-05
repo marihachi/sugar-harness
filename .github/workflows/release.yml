@@ -1,4 +1,4 @@
-# タグ（v2.1 など）を push したら、その版の実装の sugar/ を zip にしてリリースする。
+# タグ（v2.1 など）を push したら、その版の実装の sugar/ に README.md と LICENSE を添えて zip にし、リリースする。
 # 実装は src/<版>/ の中で番号がいちばん大きい implement-<番号>/ を使う。
 name: リリース
 
@@ -42,6 +42,8 @@ jobs:
 
           zip_name="sugar-$tag.zip"
           (cd "$impl" && zip -r "$GITHUB_WORKSPACE/$zip_name" sugar)
+          # README.md と LICENSE は、sugar/ と並べて zip の一番上に置く。
+          zip "$GITHUB_WORKSPACE/$zip_name" README.md LICENSE
           echo "zip_name=$zip_name" >> "$GITHUB_OUTPUT"
           echo "実装: $impl"
 
