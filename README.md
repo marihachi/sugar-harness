@@ -24,20 +24,13 @@ Claude Code 向けAIエージェントハーネス。
 
 v1 を入れている作業フォルダは、v1 の `install.sh uninstall` で外し、`AGENTS.md` の「導入済みのハーネス」の節を消してから、上の手順で入れます。
 
-## 導入の手順 (v1)
-
-1. このリポジトリを取得します（一度だけ）。
-2. v1 の実装（`src/v1/implement-1/`）の `install.sh` で、プロジェクトの作業フォルダに導入します。
-   ```sh
-   sh <このリポジトリ>/src/v1/implement-1/install.sh install <プロジェクトの作業フォルダ>
-   ```
-3. プロジェクトで初めて使うときは、エージェントに「sugar の共有ルールを整えて」と頼みます。エージェントが `AGENTS.md`・`CLAUDE.md`・`.gitignore` を書くので、確かめてソースのリポジトリにコミットします（プロジェクトで一度だけ）。
-
-更新するときは、このリポジトリで最新を取得し、`install.sh install` を動かし直します。外すときは `install.sh uninstall <プロジェクトの作業フォルダ>` を動かします。外しても、開発者ごとのルール（`.sugar.local/`）は残ります。
-
 ## ハーネスの開発について
 
 `src/v2/design/` の `requirements.md` への要件追加や、具体的な設計変更により実装を変更します。
+
+## sugar v1のドキュメント
+
+[sugar v1 のドキュメント](docs/v1/README.md)を参照してください。
 
 ## ライセンス
 
