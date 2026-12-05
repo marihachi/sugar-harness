@@ -1,0 +1,54 @@
+# タグ（v2.1 など）を push したら、その版の実装の sugar/ を zip にしてリリースする。
+# 実装は src/<版>/ の中で番号がいちばん大きい implement-<番号>/ を使う。
+name: リリース
+
+on:
+  push:
+    tags:
+      - "v[0-9]*.[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: zip を作る
+        id: pack
+        run: |
+          set -eu
+          tag="$GITHUB_REF_NAME"
+          # タグは「v<版の番号>.<連番>」の形にする。
+          if ! printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+$'; then
+            echo "タグの形が違います: $tag（例: v2.1）" >&2
+            exit 1
+          fi
+          version="${tag%%.*}"
+
+          impl=$(ls -d "src/$version"/implement-*/ 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$impl" ] || [ ! -d "${impl}sugar" ]; then
+            echo "src/$version/ に implement-<番号>/sugar/ がありません" >&2
+            exit 1
+          fi
+
+          # 取り違えを防ぐため、版の印がタグの版と合っているかを確かめる。
+          if ! grep -qx "版: $version" "${impl}sugar/source"; then
+            echo "${impl}sugar/source の版が $version と違います" >&2
+            exit 1
+          fi
+
+          zip_name="sugar-$tag.zip"
+          (cd "$impl" && zip -r "$GITHUB_WORKSPACE/$zip_name" sugar)
+          echo "zip_name=$zip_name" >> "$GITHUB_OUTPUT"
+          echo "実装: $impl"
+
+      - name: リリースを作る
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "${{ steps.pack.outputs.zip_name }}" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
