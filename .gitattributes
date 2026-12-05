@@ -1,2 +1,5 @@
+# 改行はどの環境でも LF にそろえる。Windows の core.autocrlf に左右されないため。
+* text=auto eol=lf
+
 # sh は改行が CRLF だと動かないので、どの環境でも LF にする。
 *.sh text eol=lf
