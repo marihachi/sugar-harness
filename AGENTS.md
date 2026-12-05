@@ -16,8 +16,8 @@
 
 ## 現行の版
 
-- 版: `v1`（設計書類は `src/v1/design/`）
-- 実装: `src/v1/implement-1/`
+- 版: `v2`（設計書類は `src/v2/design/`）
+- 実装: `src/v2/implement-1/`
 
 ## ワークフロー
 
