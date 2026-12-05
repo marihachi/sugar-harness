@@ -2,7 +2,7 @@
 
 - 部品: 導入スクリプト（基本設計書「部品と関係」）
 - 満たす要件: R11
-- 実装: `implement/sugar/install.sh`
+- 実装: 実装のフォルダの `install.sh`
 
 ## 役割
 
@@ -11,8 +11,8 @@
 ## 使い方
 
 ```sh
-sh <ハーネスのリポジトリ>/implement/sugar/install.sh install <作業フォルダ>
-sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業フォルダ>
+sh <実装のフォルダ>/install.sh install <作業フォルダ>
+sh <実装のフォルダ>/install.sh uninstall <作業フォルダ>
 ```
 
 - 導入と更新は同じ `install` にする。何度動かしても同じ結果になるようにして、開発者が覚えることを減らす。
@@ -24,9 +24,9 @@ sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業
 
 | 置く場所 | 中身 | もと |
 | -------- | ---- | ---- |
-| `.sugar/direction.md` | 方向性 | `implement/sugar/direction.md` |
+| `.sugar/direction.md` | 方向性 | 実装のフォルダの `direction.md` |
 | `.sugar/source` | 置いたハーネスの状態（ハーネスのリポジトリのコミット、まだコミットしていない変更があったか、置いた日時） | 導入スクリプトが書く |
-| `.claude/skills/sugar-<名前>/` | 共通のワークフローの Skill（`sugar-plan`、`sugar-do`、`sugar-improve`） | `implement/sugar/skills/sugar-<名前>/` |
+| `.claude/skills/sugar-<名前>/` | 共通のワークフローの Skill（`sugar-plan`、`sugar-do`、`sugar-improve`） | 実装のフォルダの `skills/sugar-<名前>/` |
 
 - コピーで置く。リンクは Windows で権限が要り、エージェントがリンク先の Skill を見つけるかも分からないため。ハーネスを更新したら、導入スクリプトを動かし直す。
 - `.sugar/source` は、開発者どうしで同じハーネスが入っているかを確かめるために置く（R11）。ハーネスのリポジトリを更新しても動かし直していなければ、ここで分かる。
@@ -40,7 +40,7 @@ sh <ハーネスのリポジトリ>/implement/sugar/install.sh uninstall <作業
 2. sugar が置く場所（上の表と `.sugar.local/`）に、git で管理されているファイルがないかを確かめる。あれば止める。ソースのリポジトリのファイルを消さないため（基本設計書 判断 6）。
 3. 前に置いた `.sugar/`、`.claude/skills/sugar-*/` を消し、置き直す。ハーネスから消えた Skill が残らないようにするため。
 4. `.sugar/source` を書く。
-5. 次がなければ、知らせる。ソースのリポジトリのファイルなので、導入スクリプトは書き換えない。書く内容は共有ルールのひな形（`implement/sugar/project-rules.md`）にある。
+5. 次がなければ、知らせる。ソースのリポジトリのファイルなので、導入スクリプトは書き換えない。書く内容は共有ルールのひな形（実装のフォルダの `project-rules.md`）にある。
    - `AGENTS.md` のハーネスの案内（`.sugar/direction.md` を含む行）
    - sugar のファイルの除外。`git check-ignore` で、sugar が使う場所が git の管理外になっているかを確かめる
 6. 作業中の会話のエージェントに `AGENTS.md` を読み直させるよう知らせる（基本設計書「開発者がすること」）。開発者が読んでも、導入を動かしたエージェントが読んでも分かる文にする。

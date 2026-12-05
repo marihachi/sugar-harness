@@ -2,7 +2,7 @@
 
 - 部品: 方向性（基本設計書「部品と関係」）
 - 満たす要件: R1、R3、R4、R5、R7
-- 実装: `implement/sugar/direction.md`（作業フォルダの `.sugar/direction.md` に置かれる）
+- 実装: 実装のフォルダの `direction.md`（作業フォルダの `.sugar/direction.md` に置かれる）
 
 ## 役割
 

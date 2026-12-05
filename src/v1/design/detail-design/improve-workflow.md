@@ -2,7 +2,7 @@
 
 - 部品: ハーネスを直すワークフロー（基本設計書「部品と関係」）
 - 満たす要件: R6、R7
-- 実装: `implement/sugar/skills/sugar-improve/SKILL.md`
+- 実装: 実装のフォルダの `skills/sugar-improve/SKILL.md`
 
 ## 役割
 

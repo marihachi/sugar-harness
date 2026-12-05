@@ -2,7 +2,7 @@
 
 - 部品: 実施のワークフロー（基本設計書「部品と関係」）
 - 満たす要件: R2、R3、R4、R5
-- 実装: `implement/sugar/skills/sugar-do/SKILL.md`
+- 実装: 実装のフォルダの `skills/sugar-do/SKILL.md`
 
 ## 役割
 

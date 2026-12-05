@@ -2,7 +2,7 @@
 
 - 部品: 計画のワークフロー（基本設計書「部品と関係」）
 - 満たす要件: R2、R3、R4
-- 実装: `implement/sugar/skills/sugar-plan/`（`SKILL.md` と、計画の種類ごとの `types/<種類>.md`）
+- 実装: 実装のフォルダの `skills/sugar-plan/`（`SKILL.md` と、計画の種類ごとの `types/<種類>.md`）
 
 ## 役割
 
