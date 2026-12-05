@@ -54,6 +54,7 @@ remove_placed() {
 place() {
   mkdir -p "$top/.sugar"
   cp "$script_dir/direction.md" "$top/.sugar/direction.md"
+  cp "$script_dir/project-rules.md" "$top/.sugar/project-rules.md"
 
   if [ -d "$script_dir/skills" ]; then
     for s in "$script_dir"/skills/sugar-*; do
@@ -95,7 +96,8 @@ check_project_rules() {
   done
   if [ -n "$missing" ]; then
     echo "注意: 次がありません: $missing"
-    echo "      $script_dir/project-rules.md のひな形を見て書き、ソースのリポジトリにコミットしてください。"
+    echo "      $top/.sugar/project-rules.md（ルールの書き方）に従って書き、ソースのリポジトリにコミットしてください。"
+    echo "      エージェントに「sugar の共有ルールを整えて」と頼めば、エージェントがこれに従って書きます。"
   fi
 }
 
