@@ -1,4 +1,5 @@
 # sugar（ハーネス）のファイル
 /.sugar/
-/.sugar.local/
-/.claude/skills/sugar-*/
+
+# 計画（ひとまず git で管理しない）
+/agent/plans/
