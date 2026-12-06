@@ -1,5 +1,6 @@
-# タグ（v2.1 など）を push したら、その版の実装の sugar/ に README.md と LICENSE を添えて zip にし、リリースする。
+# タグ（v2.2 など）を push したら、その版の実装の sugar/ に README.md と LICENSE を添えて zip にし、リリースする。
 # 実装は src/<版>/ の中で番号がいちばん大きい implement-<番号>/ を使う。
+# タグは scripts/release.sh で作成する。zip の中の sugar/meta.json に、タグのバージョンを書き込む。
 name: リリース
 
 on:
@@ -16,38 +17,39 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: zip を作る
+      - name: zip を作成する
         id: pack
         run: |
           set -eu
           tag="$GITHUB_REF_NAME"
           # タグは「v<版の番号>.<連番>」の形にする。
           if ! printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+$'; then
-            echo "タグの形が違います: $tag（例: v2.1）" >&2
+            echo "タグの形が違います: $tag（例: v2.2）" >&2
             exit 1
           fi
-          version="${tag%%.*}"
+          edition="${tag%%.*}"
 
-          impl=$(ls -d "src/$version"/implement-*/ 2>/dev/null | sort -V | tail -n 1)
+          impl=$(ls -d "src/$edition"/implement-*/ 2>/dev/null | sort -V | tail -n 1)
           if [ -z "$impl" ] || [ ! -d "${impl}sugar" ]; then
-            echo "src/$version/ に implement-<番号>/sugar/ がありません" >&2
+            echo "src/$edition/ に implement-<番号>/sugar/ がありません" >&2
             exit 1
           fi
 
-          # 取り違えを防ぐため、版の印がタグの版と合っているかを確かめる。
-          if ! grep -qx "版: $version" "${impl}sugar/source"; then
-            echo "${impl}sugar/source の版が $version と違います" >&2
-            exit 1
-          fi
+          # 実装の sugar/ を作業用のフォルダにコピーし、meta.json にバージョンを書き込む。
+          # リポジトリの meta.json は仮の値のままにし、zip の中だけを本当のバージョンにする。
+          work="$RUNNER_TEMP/pack"
+          mkdir -p "$work"
+          cp -r "${impl}sugar" "$work/sugar"
+          jq --arg v "${tag#v}" '.version = $v' "${impl}sugar/meta.json" > "$work/sugar/meta.json"
 
           zip_name="sugar-$tag.zip"
-          (cd "$impl" && zip -r "$GITHUB_WORKSPACE/$zip_name" sugar)
-          # README.md と LICENSE は、sugar/ と並べて zip の一番上に置く。
+          (cd "$work" && zip -r "$GITHUB_WORKSPACE/$zip_name" sugar)
+          # README.md と LICENSE は、sugar/ と並べて zip の一番上に配置する。
           zip "$GITHUB_WORKSPACE/$zip_name" README.md LICENSE
           echo "zip_name=$zip_name" >> "$GITHUB_OUTPUT"
           echo "実装: $impl"
 
-      - name: リリースを作る
+      - name: リリースを作成する
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

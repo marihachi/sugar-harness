@@ -76,8 +76,9 @@ v2 は、要件を 1 つずつ追加して育てる。要件は `src/v2/design/r
 ## 配布する
 
 1. 変更をコミットして push する。
-2. `v<版の番号>.<連番>` の形のタグ（例: `v2.1`）を作成して push する。ワークフロー（`.github/workflows/release.yml`）が、`src/<版>/` の中で番号がいちばん大きい実装の `sugar/` に、このリポジトリの `README.md` と `LICENSE` を添えて `sugar-<タグ>.zip` にし、リリースに付ける。`sugar/source` の版がタグと違うと失敗する。
-3. 各開発者に更新を知らせる。各開発者は Releases から zip を取得し、`README.md` の手順で作業フォルダごとに更新する。
+2. `scripts/release.sh <バージョン>`（例: `scripts/release.sh 2.2`）を実行する。バージョンは `<版の番号>.<連番>` の形にする。スクリプトは、main の今のコミットに `v<バージョン>` のタグを作成し、確認の後に push する。
+3. ワークフロー（`.github/workflows/release.yml`）が、`src/<版>/` の中で番号がいちばん大きい実装の `sugar/` に、このリポジトリの `README.md` と `LICENSE` を添えて `sugar-<タグ>.zip` にし、リリースに付ける。リポジトリの `sugar/meta.json` の `version` は仮の値（`dev`）のままにし、zip の中の `meta.json` にだけ、タグのバージョンを書き込む。
+4. 各開発者に更新を知らせる。各開発者は Releases から zip を取得し、`README.md` の手順で作業フォルダごとに更新する。
 
 ## 壊れたとき
 
