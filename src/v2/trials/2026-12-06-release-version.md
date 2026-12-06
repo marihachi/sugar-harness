@@ -9,3 +9,4 @@
   - スクリプト: 形の違うバージョン、変更がある、タグがある、main 以外、ずれている、origin にだけタグがある（fetch でタグを取得し、「すでにあります」で止まった）は、エラーを出して何も変更せずに止まった。版の実装がない場面は、初めはメッセージを出さずに終了コード 2 で止まった（`pipefail` で `ls` の失敗が終了になった）。直した後は、エラーを出して止まった。N では、タグだけが手元に残り、取り消し方が示され、リモートには push されなかった。y では、`v2.2` のタグがリモートに push された。コミットは作成されなかった。
   - ワークフロー: `v2.2` では `sugar-v2.2.zip` が作成され、中身は `sugar/SETUP.md`、`sugar/SUGAR.md`、`sugar/meta.json`、`README.md`、`LICENSE` で、zip の中の `meta.json` の `version` は `2.2` だった。リポジトリの `meta.json` は `dev` のままだった。`v3.0` と `v2` はエラーで止まった。
 - 判断: 効いている。リリースした zip からはバージョンが分かり、リポジトリは `dev` のまま残る。ただし `jq` と `zip` は代わりのもので動かしたので、本物での動きは次のリリースで確認する。
+- 追記（v2.2 のリリース）: `scripts/release.sh 2.2` でタグを作成して push し、ワークフローが成功した。リリースの `sugar-v2.2.zip` の中身は `sugar/SETUP.md`、`sugar/SUGAR.md`、`sugar/meta.json`、`README.md`、`LICENSE` で、`meta.json` の `version` は `2.2` だった。本物の `jq` と `zip` でも効いている。
