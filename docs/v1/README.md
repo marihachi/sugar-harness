@@ -1,4 +1,4 @@
-# sugar v1 のドキュメント
+# sugar v1
 
 Claude Code 向けAIエージェントハーネス。
 
